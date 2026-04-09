@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faculty Dashboard - Leave Management Portal">
+  <title>Leave Portal — Faculty Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/faculty.html">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h1>Leave Portal</h1>
+        <span>Faculty Dashboard</span>
+      </div>
+    </a>
+    <div class="navbar-actions">
+      <a href="/leave_history.html" class="btn-header">My Leave History</a>
+      <div class="navbar-user" style="display:flex;align-items:center;gap:16px;">
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">—</div>
+          <div class="user-role" id="user-display-role">Faculty</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h2>My Leave Dashboard</h2>
+      <p>View your leave balance and apply for new leaves</p>
+    </div>
+
+    <!-- Stats Cards — Text Labels -->
+    <div class="stats-grid">
+      <div class="stat-card purple">
+        <div class="stat-label-text">Total Remaining</div>
+        <div class="stat-value" id="stat-total-remaining">15</div>
+        <div class="stat-label">out of 15 leaves</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label-text">Total Used</div>
+        <div class="stat-value" id="stat-total-used">0</div>
+        <div class="stat-label">leaves taken</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label-text">Sick Leave</div>
+        <div class="stat-value" id="stat-sick-remaining">5</div>
+        <div class="stat-label" id="stat-sick-used">0 / 5 used</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label-text">Casual Leave</div>
+        <div class="stat-value" id="stat-casual-remaining">10</div>
+        <div class="stat-label" id="stat-casual-used">0 / 10 used</div>
+      </div>
+    </div>
+
+    <!-- Apply Leave Form -->
+    <div class="section">
+      <div class="card">
+        <div class="card-header">
+          <h3>Apply for Leave</h3>
+        </div>
+        <form id="apply-leave-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="leave-type">Leave Type</label>
+              <select class="form-control" id="leave-type" required>
+                <option value="">-- Select Type --</option>
+                <option value="sick">Sick Leave</option>
+                <option value="casual">Casual Leave</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reason">Reason</label>
+              <input type="text" class="form-control" id="reason" placeholder="Describe your reason..." required>
+            </div>
+            <div class="form-group">
+              <label for="start-date">Start Date</label>
+              <input type="date" class="form-control" id="start-date" required>
+            </div>
+            <div class="form-group">
+              <label for="end-date">End Date</label>
+              <input type="date" class="form-control" id="end-date" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Submit Leave Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/faculty.js"></script>
+</body>
+</html>

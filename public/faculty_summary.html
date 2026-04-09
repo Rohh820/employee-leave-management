@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faculty Leave Summary - Leave Management Portal">
+  <title>Leave Portal — Faculty Leave Summary</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/hod.html">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h1>Leave Portal</h1>
+        <span>Faculty Leave Summary</span>
+      </div>
+    </a>
+    <div class="navbar-actions">
+      <a href="/hod.html" class="btn-header">← Back to Dashboard</a>
+      <div class="navbar-user" style="display:flex;align-items:center;gap:16px;">
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">—</div>
+          <div class="user-role" id="user-display-role">HOD</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h2>Faculty Leave Summary</h2>
+      <p>View all faculty leave records across the department</p>
+    </div>
+
+    <!-- Faculty Leave Data Table -->
+    <div class="section">
+      <div class="card">
+        <div class="card-header">
+          <h3>Faculty Leave Summary</h3>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Leaves Used</th>
+                <th>Leaves Remaining</th>
+              </tr>
+            </thead>
+            <tbody id="faculty-leave-body">
+              <tr>
+                <td colspan="4">
+                  <div class="empty-state">
+                    <div class="empty-icon">👥</div>
+                    <p>Loading...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/faculty_summary.js"></script>
+</body>
+</html>
