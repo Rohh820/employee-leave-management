@@ -10,12 +10,23 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.target.querySelector('button[type="submit"]');
-    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const rawName = document.getElementById('login-name').value.trim().replace(/\s+/g, ' ');
     const password = document.getElementById('login-password').value;
 
-    if (!email || !password) {
-      return showToast('Please enter email and password', 'error');
+    if (!rawName || !password) {
+      return showToast('Please enter full name and password', 'error');
     }
+
+    // Validate FirstName LastName format (exactly two alphabetic words)
+    const nameParts = rawName.split(' ');
+    if (nameParts.length !== 2) {
+      return showToast('Name must be in "FirstName LastName" format (exactly two words)', 'error');
+    }
+    if (!/^[A-Za-z]+ [A-Za-z]+$/.test(rawName)) {
+      return showToast('Name must contain only alphabets (no numbers or special characters)', 'error');
+    }
+
+    const name = rawName;
 
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Signing in...';
@@ -23,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const data = await apiRequest('/api/login', {
         method: 'POST',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ name, password }),
       });
       saveSession(data.user);
       showToast('Login successful!', 'success');

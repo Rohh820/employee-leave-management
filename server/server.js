@@ -40,28 +40,36 @@ function runSql(sql, params = []) {
 
 // ===================== AUTH =====================
 
+// Helper: validate FirstName LastName format (exactly two alphabetic words)
+function isValidFullName(name) {
+  const trimmed = name.trim().replace(/\s+/g, ' ');
+  const parts = trimmed.split(' ');
+  return parts.length === 2 && /^[A-Za-z]+ [A-Za-z]+$/.test(trimmed);
+}
+
 app.post('/api/login', (req, res) => {
-  const { email, name, password } = req.body;
+  const { name, password } = req.body;
 
-  if ((!email && !name) || !password) {
-    return res.status(400).json({ error: 'Email/name and password are required.' });
+  if (!name || !name.trim() || !password) {
+    return res.status(400).json({ error: 'Full name and password are required.' });
   }
 
-  // Support login by email (faculty) or name (HOD)
-  let user;
-  if (email) {
-    user = queryOne('SELECT * FROM users WHERE email = ?', [email.toLowerCase()]);
-  } else {
-    user = queryOne('SELECT * FROM users WHERE name = ?', [name]);
+  const trimmedName = name.trim().replace(/\s+/g, ' ');
+
+  // Validate FirstName LastName format
+  if (!isValidFullName(trimmedName)) {
+    return res.status(400).json({ error: 'Name must be in "FirstName LastName" format (exactly two alphabetic words).' });
   }
+
+  const user = queryOne('SELECT * FROM users WHERE name = ?', [trimmedName]);
 
   if (!user) {
-    return res.status(401).json({ error: 'Invalid email ID' });
+    return res.status(401).json({ error: 'Username not found.' });
   }
 
   const validPassword = bcrypt.compareSync(password, user.password);
   if (!validPassword) {
-    return res.status(401).json({ error: 'Invalid credentials.' });
+    return res.status(401).json({ error: 'Invalid password.' });
   }
 
   const { password: _, ...userWithoutPassword } = user;
@@ -76,12 +84,24 @@ app.post('/api/signup', (req, res) => {
     return res.status(400).json({ error: 'All fields are required.' });
   }
 
+  // Validate FirstName LastName format
+  const trimmedSignupName = name.trim().replace(/\s+/g, ' ');
+  if (!isValidFullName(trimmedSignupName)) {
+    return res.status(400).json({ error: 'Name must be in "FirstName LastName" format (exactly two alphabetic words).' });
+  }
+
   if (!['faculty', 'hod'].includes(role)) {
     return res.status(400).json({ error: 'Role must be "faculty" or "hod".' });
   }
 
   if (password.length < 6) {
     return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  }
+
+  // Check if name already exists
+  const existingName = queryOne('SELECT id FROM users WHERE name = ?', [name.trim()]);
+  if (existingName) {
+    return res.status(400).json({ error: 'An account with this username already exists. Please use a unique name.' });
   }
 
   // Check if email already exists

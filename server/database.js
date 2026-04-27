@@ -33,7 +33,7 @@ async function initDatabase() {
   db.run(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
+      name TEXT NOT NULL UNIQUE,
       email TEXT NOT NULL UNIQUE,
       role TEXT NOT NULL CHECK(role IN ('hod', 'faculty')),
       password TEXT NOT NULL,
@@ -41,6 +41,13 @@ async function initDatabase() {
       casual_leaves_used INTEGER DEFAULT 0
     )
   `);
+
+  // Ensure unique name index exists (for databases created before this change)
+  try {
+    db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_name ON users(name)');
+  } catch (e) {
+    console.warn('Could not create unique index on name — duplicates may exist. Error:', e.message);
+  }
 
   db.run(`
     CREATE TABLE IF NOT EXISTS leave_requests (
@@ -71,15 +78,15 @@ async function initDatabase() {
 
     // Faculty
     const facultyList = [
-      'Sukhada S. Aloni', 'Mamta P. Kurvey', 'Archana J. Kotangale',
+      'Sukhada Aloni', 'Mamta Kurvey', 'Archana Kotangale',
       'Selvin Furtedo', 'Merlin Priya', 'Ramya RB',
-      'Deepali D. Kayande', 'Rushikesh R. Nikam', 'Kadambari S. Deherkar',
-      'Harshali S. Bhuwad', 'Deepak S. Khachane', 'Babita S. Gawate',
-      'Shamika S. Mule', 'Tanvi C. Kapdi', 'Vishakha K. Chaudhari',
-      'Varsha M. Wangikar', 'Ashwini A. Gaikwad', 'Pranali S. Patil',
-      'Vandana R. Virbhadre', 'Aarathi S. Kamble', 'Krishnpriya Nair',
-      'Priyanka M. Lohot', 'Reshma R. Koli', 'Harshada K. Sonkamble',
-      'Manasi V. Chouk', 'Manjusha S. Adsare', 'Manisha Samant',
+      'Deepali Kayande', 'Rushikesh Nikam', 'Kadambari Deherkar',
+      'Harshali Bhuwad', 'Deepak Khachane', 'Babita Gawate',
+      'Shamika Mule', 'Tanvi Kapdi', 'Vishakha Chaudhari',
+      'Varsha Wangikar', 'Ashwini Gaikwad', 'Pranali Patil',
+      'Vandana Virbhadre', 'Aarathi Kamble', 'Krishnpriya Nair',
+      'Priyanka Lohot', 'Reshma Koli', 'Harshada Sonkamble',
+      'Manasi Chouk', 'Manjusha Adsare', 'Manisha Samant',
       'Sayali Poojari',
     ];
 
